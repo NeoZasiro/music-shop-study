@@ -1,0 +1,48 @@
+<?php
+declare(strict_types=1);
+?>
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой музыкальный магазин</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<header class="site-header">
+    <!-- верхняя шапка -->
+    <div class="header-top">
+        <div class="container header-top-inner">
+            <span>Санкт-Петербург, Невский пр., 10</span>
+            
+            <div class="header-top-link">
+               <a href="tel:+78120000000"> +7 (812) 000-00-00</a>
+               <span>Пн-Пт: 10:00-20:00</span>
+            </div>
+
+        </div>
+    </div>
+    
+    <!-- следующий основной ряд шапки -->
+    <div class="container header-inner">
+        <a class="logo" href="index.php">Мир музыки</a>
+
+        <nav class="main-nav">
+            <a href="index.php">Главная</a>
+            <a href="#">Каталог</a>
+            <a href="#">О компании</a>
+            <a href="#">Контакты</a>
+        </nav>
+
+        <div class="auth">
+            <a class="link" href="login.php">Вход</a>
+            <a class="link" href="form_registration.php">Регистрация</a>
+        </div>
+
+    </div>
+
+</header>
+<main>

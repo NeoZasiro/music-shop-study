@@ -1,0 +1,125 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", 
+    Arial, sans-serif;
+    background-color: #f6f4ef;
+    color: #211b2b;
+    line-height: 1.6;
+
+}
+
+/* Классы */
+
+/* Для div */
+.container {
+    max-width: 1100px;
+    margin: 0px auto;
+    padding: 0 20px;
+}
+
+/* цвет шапки */
+.site-header {
+    background-color: #171321;
+    color: #fff;
+    border: solid green 5px;
+}
+
+
+.header-top-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border: solid blue 5px;
+}
+
+.header-top-span {
+    color: #b3a9c4;
+}
+
+.header-top-link {
+    display: flex;
+    gap: 14px;
+}
+
+.header-top a {
+    color: #d6d0e3;
+    text-decoration: none;
+}
+.header-top a:hover {
+    color: #fff;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 20px;
+}
+
+/* логотип */
+.logo {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+/* класс для меню */
+.main-nav {
+    display: flex;
+    gap: 18px;
+}
+/* класс для тега a внутри main-nav */
+.main-nav a {
+    color: #d6d0e3;
+    text-decoration: none;
+}
+
+/* класс для аутентификации */
+.auth {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* класс для ссылок */
+.link {
+    color: #d6d0e3;
+    text-decoration: none;
+}
+
+/* класс для кнопки */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    background-color: #7c3aed;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero {
+    padding: 70px 0;
+    border: solid yellow 5px;
+}
+
+.hero h1 {
+    margin-top: 0;
+}
+
+/* класс для подвала */
+.site-footer {
+    margin-top: 60px;
+    padding: 24px 0;
+    background-color: #171321;
+    color: #b3a9c4;
+    border: solid red 5px;
+}
