@@ -1,0 +1,7 @@
+# Локальная конфигурация с паролем — не коммитим
+www/includes/config.php
+
+# Временные и служебные файлы
+*.log
+Thumbs.db
+desktop.ini
