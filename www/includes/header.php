@@ -12,6 +12,7 @@ declare(strict_types=1);
     <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
+<body>
 <header class="site-header">
     <!-- верхняя шапка -->
     <div class="header-top">
@@ -25,7 +26,7 @@ declare(strict_types=1);
 
         </div>
     </div>
-    
+
     <!-- следующий основной ряд шапки -->
     <div class="container header-inner">
         <a class="logo" href="index.php">Мир музыки</a>
