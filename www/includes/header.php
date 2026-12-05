@@ -21,7 +21,7 @@ declare(strict_types=1);
             
             <div class="header-top-link">
                <a href="tel:+78120000000"> +7 (911) 190-87-18</a>
-               <span>Пн-Пт: 10:00-20:00</span>
+               <span class="header-top-span">Пн-Пт: 10:00-20:00</span>
             </div>
 
         </div>

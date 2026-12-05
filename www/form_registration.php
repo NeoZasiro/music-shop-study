@@ -16,7 +16,7 @@ require __DIR__ . "/includes/header.php";
             <input
                 type="email"
                 id="email"
-                value=""
+                name="email"
                 placeholder="Введите e-mail"
                 autocomplete="email"
                 maxlength="50"
@@ -64,7 +64,7 @@ require __DIR__ . "/includes/header.php";
 
                 <label for="name">
                     Имя
-                    <span class=required-mark>*</span>
+                    <span class="required-mark">*</span>
 
                 </label>
                 <input
@@ -72,7 +72,7 @@ require __DIR__ . "/includes/header.php";
                     id="name"
                     name="name"
                     placeholder="Введите имя"
-                    autocomplete="name"
+                    autocomplete="given-name"
                     maxlength="50"
                     required>
             </div>
@@ -87,7 +87,7 @@ require __DIR__ . "/includes/header.php";
                     id="surname"
                     name="surname"
                     placeholder="Введите фамилию"
-                    autocomplete="surname"
+                    autocomplete="family-name"
                     maxlength="50"
                     required>
             </div>
@@ -104,8 +104,8 @@ require __DIR__ . "/includes/header.php";
                     id="phone"
                     name="phone"
                     placeholder="Введите номер телефона"
-                    autocomplete="phone"
-                    maxlength="15"
+                    autocomplete="tel"
+                    maxlength="20"
                     required>
             </div>
 
@@ -118,26 +118,25 @@ require __DIR__ . "/includes/header.php";
                     type="date"
                     id="birthday"
                     name="birthday"
-                    placeholder="Введите дату рождения"
-                    autocomplete="birthday"
+                    autocomplete="bday"
                     required>
             </div>
         </fieldset>
 
-         <div class="form-field">
+        <div class="form-field">
 
-                <label>Адрес</label>
-                <input
-                    type="text"
-                    id="address"
-                    name="address"
-                    placeholder="Введите адрес"
-                    autocomplete="street-address"
-                    maxlength="255">
-                <p class="form-hint">Необязательно. Можно добавить позже</p>
+            <label for="address">Адрес</label>
+            <input
+                type="text"
+                id="address"
+                name="address"
+                placeholder="Введите адрес"
+                autocomplete="street-address"
+                maxlength="255">
+            <p class="form-hint">Необязательно. Можно добавить позже</p>
 
-            </div>
-            
+        </div>
+
 
         <label class="form-consent">
             <input type="checkbox" id="consent" name="consent" value="1" required>
