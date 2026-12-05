@@ -10,6 +10,12 @@ body {
     color: #211b2b;
     line-height: 1.6;
 
+    /* Прижимает подвал к низу страницы */
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100dvh;
+    
+
 }
 
 /* Классы */
@@ -25,7 +31,6 @@ body {
 .site-header {
     background-color: #171321;
     color: #fff;
-    /* border: solid green 5px; */
 }
 
 
@@ -34,7 +39,6 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 8px 0;
-    /* border: solid blue 5px; */
 }
 
 .header-top-span {
@@ -108,7 +112,6 @@ body {
 
 .hero {
     padding: 70px 0;
-    /* border: solid yellow 5px; */
 }
 
 .hero h1 {
@@ -121,5 +124,4 @@ body {
     padding: 24px 0;
     background-color: #171321;
     color: #b3a9c4;
-    /* border: solid red 5px; */
 }
