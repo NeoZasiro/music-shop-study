@@ -140,6 +140,21 @@ body {
     margin-top: 28px;
 }
 
+.form-group {
+    margin: 0 0 18px;
+    padding: 16px 18px 4px;
+    border: 1px solid #e2dcee;
+}
+
+.form-group legend {
+    padding: 0 6px;
+    font-weight: 600;
+}
+
+
+
+
+
 .form-field {
     margin-bottom: 18px;
 }
@@ -168,6 +183,23 @@ body {
     margin: 6px 0 0;
     font-size: 0.875rem;
     color: #6b6478;
+}
+
+.form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 22px 0;
+    line-height: 1.4;
+
+}
+
+.form-consent input {
+    margin-top: 4px;
+}
+
+.form-actions {
+    margin-top: 8px;
 }
 
 /* стили для необходимого маркера */
