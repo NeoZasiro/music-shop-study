@@ -212,6 +212,22 @@ body {
     background: #f0fbf2;
     color: #1f6b35;
 }
+.form-errors {
+    margin: 0 0 24px;
+    padding: 14px 18px;
+    border: 1px solid #f0b4b4;
+    border-radius: 12px;
+    background: #fdf2f2;
+    color: #8a1c1c;
+}
+.form-errors p {
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+.form-errors ul {
+    margin: 0;
+    padding-left: 20px;
+}
 
 /* стили для необходимого маркера */
 .required-mark {

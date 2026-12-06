@@ -56,7 +56,7 @@ if ($confirm_password === '') {
 // $ - конец строки
 
 // Проверка фамилии и имени
-$re = '/^[А-Яа-яЁёA-Za-z\-\s]{2,50}$/u';
+$re = "/^[А-Яа-яЁёA-Za-z\-\s]{2,50}$/u";
 
 if ($data['name'] === '') {
     $errors[] = 'Введите имя';
@@ -127,6 +127,8 @@ if (!$consent) {
     $errors[] = 'Необходимо согласие на обработку персональных данных';
 }
 
+$old = $data;
+
 ?>
 
 <?php require __DIR__ . "/includes/header.php"; ?>
@@ -151,9 +153,7 @@ if (!$consent) {
                 <?php endforeach; ?>
             </ul>
         </div>
-        <p>
-            <a class="btn" href="form_registration.php">Вернуться к форме</a>
-        </p>
+        <?php require __DIR__ . '/includes/registration_fields.php'; ?>
     <?php endif; ?>
 </section>
 
