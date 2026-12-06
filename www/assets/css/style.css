@@ -204,6 +204,15 @@ body {
     margin-top: 8px;
 }
 
+.form-success {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    border: 1px solid #b7e1c1;
+    border-radius: 12px;
+    background: #f0fbf2;
+    color: #1f6b35;
+}
+
 /* стили для необходимого маркера */
 .required-mark {
     color: #b91c1c;

@@ -1,22 +1,12 @@
 <?php
 
 declare(strict_types=1);
-
+// 1.POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: form_registration.php');
     exit;
 }
-
-?>
-
-<?php require __DIR__ . "/includes/header.php"; ?>
-
-<section class="container auth-page">
-    <h1>Проверка данных</h1>
-
-    <pre><?php print_r($_POST); ?></pre>
-</section>
-<?php
+// 2.Сбор значений
 $errors = [];
 $data = [];
 $fields = ['email', 'surname', 'name', 'phone', 'birthday', 'address'];
@@ -30,6 +20,7 @@ $password = (string)($_POST['password'] ?? '');
 $confirm_password = (string)($_POST['confirm_password'] ?? '');
 $consent = isset($_POST['consent']);
 
+// 3. Проверки
 // Фильтрация электронной почты
 if ($data['email'] === '') {
     $errors[] = 'Введите E-mail';
@@ -136,11 +127,35 @@ if (!$consent) {
     $errors[] = 'Необходимо согласие на обработку персональных данных';
 }
 
-
-
-
 ?>
 
+<?php require __DIR__ . "/includes/header.php"; ?>
+
+<section class="container auth-page">
+
+    <h1>Регистрация</h1>
+
+    <?php if ($errors === []): ?>
+        <div class="form-success" role="status">
+            <p>Проверки пройдены. Здесь будет запись в базу</p>
+        </div>
+        <p>
+            <a class="btn" href="form_registration.php">Заполнить еще раз</a>
+        </p>
+    <?php else: ?>
+        <div class="form-errors" role="alert">
+            <p>Исправьте ошибки:</p>
+            <ul>
+                <?php foreach ($errors as $error): ?>
+                    <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+        <p>
+            <a class="btn" href="form_registration.php">Вернуться к форме</a>
+        </p>
+    <?php endif; ?>
+</section>
 
 
 <?php require __DIR__ . "/includes/footer.php"; ?>
