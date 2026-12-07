@@ -1,0 +1,3 @@
+& "C:\Tools\pgsql17\pgsql\bin\pg_ctl.exe" -D "C:\Tools\pgsql17\data" -l "C:\Tools\pgsql17\pg.log" -w start
+
+C:\Tools\php83\php.exe -S 127.0.0.1:8001 -t "C:\Projects\music-shop-study\www"
