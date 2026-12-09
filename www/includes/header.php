@@ -44,15 +44,24 @@ require_once __DIR__ . '/session.php';
             <div class="auth">
 
                 <?php if (isset($_SESSION['user_id'])): ?>
+
                     <?php if (($_SESSION['role'] ?? '') === 'buyer'): ?>
+
                         <a class="link" href="buyer.php">Кабинет</a>
+                    <?php elseif (($_SESSION['role'] ?? '') === 'seller'): ?>
+                        
+                        <a class="link" href="seller.php">Кабинет</a>
+
                     <?php endif; ?>
+
                     <a class="link" href="logout.php">Выход</a>
                 <?php else: ?>
+
                     <a class="link" href="login.php">Вход</a>
                     <a class="link" href="form_registration.php">Регистрация</a>
+
                 <?php endif; ?>
-            
+
             </div>
 
         </div>

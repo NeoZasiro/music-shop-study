@@ -6,11 +6,19 @@ require_once __DIR__ . '/includes/session.php';
 
 // Проверка: пользователь уже вошел или нет
 if (isset($_SESSION['user_id'])) {
-    // Верни $_SESSION['role'], если ключ существует и не null. Иначе верни пустую строку.
-    // $redirect = условие ? значение_если_да (true): значение_если_нет (false);
-    $redirect = ($_SESSION['role'] ?? '') === 'buyer' ? 'buyer.php' : 'index.php';
-    header('Location: ' . $redirect);
+    $role = $_SESSION['role'] ?? '';
+
+    if ($role === 'buyer') {
+        $redirect = 'buyer.php';
+    } elseif ($role === 'seller') {
+        $redirect = 'seller.php';
+    } else {
+        $redirect = 'index.php';
+    }
+
+    header('Location:' . $redirect);
     exit;
+
 }
 
 require __DIR__ . '/includes/db.php';
@@ -20,8 +28,8 @@ $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $email = mb_strtolower(trim((string)($_POST['email'] ?? '')));
-    $password = (string)($_POST['password'] ?? '');
+    $email = mb_strtolower(trim((string) ($_POST['email'] ?? '')));
+    $password = (string) ($_POST['password'] ?? '');
 
     if ($email === '' || $password === '') {
         $error = "Введите e-mail и пароль";
@@ -47,10 +55,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ) {
             session_regenerate_id(true);
 
-            $_SESSION['user_id'] = (int)$user['id_user'];
+            $_SESSION['user_id'] = (int) $user['id_user'];
             $_SESSION['role'] = $user['role'];
 
-            $redirect = $user['role'] === 'buyer' ? 'buyer.php' : 'index.php';
+            if ($user['role'] === 'buyer') {
+                $redirect = 'buyer.php';
+            } elseif ($user['role'] === 'seller') {
+                $redirect = 'seller.php';
+            } else {
+                $redirect = 'index.php';
+            }
+
             header('Location: ' . $redirect);
             exit;
         }
@@ -74,24 +89,14 @@ require __DIR__ . '/includes/header.php';
     <form class="form" method="post" action="login.php">
         <div class="form-field">
             <label for="email">E-mail</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
-                autocomplete="username"
-                required>
+            <input type="email" id="email" name="email"
+                value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" autocomplete="username" required>
         </div>
 
 
         <div class="form-field">
             <label for="password">Пароль</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                autocomplete="current-password"
-                required>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
         </div>
 
         <div class="form-actions">
@@ -104,4 +109,3 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
-
