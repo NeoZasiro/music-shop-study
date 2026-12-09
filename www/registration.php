@@ -208,7 +208,7 @@ $old = $data;
                 E-mail:
                 <strong><?php echo htmlspecialchars($data['email'], ENT_QUOTES, 'UTF-8') ?></strong>
             </p>
-            <p>Вход в личный кабинет появится на следующем шаге.</p>
+            <p><a class="btn" href="login.php">Войти</a></p>
         </div>
         <p>
             <a class="btn" href="index.php">На главную</a>
