@@ -9,6 +9,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // 2.Сбор значений
 $errors = [];
 $data = [];
+$success = false;
+
 $fields = ['email', 'surname', 'name', 'phone', 'birthday', 'address'];
 
 foreach ($fields as $field) {
@@ -159,7 +161,34 @@ if ($errors === []) {
     // Если fetchColumn вернул true, значит не равно false. Значит if работает
     if ($stmt->fetchColumn() !== false) {
         $errors[] = 'Пользователь с таким email уже зарегистрирован';
+    } else {
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+        $insertQuery = 'INSERT INTO users
+        (role, login, password_hash, surname, name, phone, email, address, birthday)
+        VALUES 
+        (:role, :login, :password_hash, :surname, :name, :phone, :email, :address, :birthday)';
+        
+        $insertStmt = $pdo->prepare($insertQuery);
+
+        $insertStmt->execute(
+            [
+                'role' => 'buyer',
+                'login' => $data['email'],
+                'password_hash' => $passwordHash,
+                'surname' => $data['surname'],
+                'name' => $data['name'],
+                'phone' => $data['phone'],
+                'email' => $data['email'],
+                'address' => $data['address'] !== '' ? $data['address'] : null,
+                'birthday' => $data['birthday'],
+
+            ]
+        );
+        $success = true;
     }
+
+    
 }
 
 $old = $data;
@@ -172,12 +201,17 @@ $old = $data;
 
     <h1>Регистрация</h1>
 
-    <?php if ($errors === []): ?>
+    <?php if ($success): ?>
         <div class="form-success" role="status">
-            <p>Проверки пройдены. Здесь будет запись в базу</p>
+            <p>Регистрация успешна. Пользователь создан.</p>
+            <p>
+                E-mail:
+                <strong><?php echo htmlspecialchars($data['email'], ENT_QUOTES, 'UTF-8') ?></strong>
+            </p>
+            <p>Вход в личный кабинет появится на следующем шаге.</p>
         </div>
         <p>
-            <a class="btn" href="form_registration.php">Заполнить еще раз</a>
+            <a class="btn" href="index.php">На главную</a>
         </p>
     <?php else: ?>
         <div class="form-errors" role="alert">
