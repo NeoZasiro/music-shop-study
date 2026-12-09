@@ -15,6 +15,7 @@ foreach ($fields as $field) {
     $data[$field] = trim((string)($_POST[$field] ?? ''));
 }
 
+$data['email'] = mb_strtolower($data['email']);
 
 $password = (string)($_POST['password'] ?? '');
 $confirm_password = (string)($_POST['confirm_password'] ?? '');
@@ -125,6 +126,40 @@ if (mb_strlen($data['address']) > 255) {
 
 if (!$consent) {
     $errors[] = 'Необходимо согласие на обработку персональных данных';
+}
+
+if ($errors === []) {
+    require __DIR__ . '/includes/db.php';
+    /*
+    Проверяем, есть ли пользователь в базе данных.
+    * ---
+    * SELECT 1 - вернуть 1
+    * FROM users - из таблицы users
+    * WHERE email = :email - условие по email
+    * OR login = :login - условие по login
+    * LIMIT 1 - ограничить результаты до одного
+    * ---
+    * Если пользователь с помощью SQL-запроса найден, SQL-запрос вернет таблицу с единицей и одной строкой.
+    * Если пользователь не найден, SQL-запрос вернет пустую таблицу.
+    */
+    $query = 'SELECT 1 
+              FROM users
+              WHERE email = :email OR login = :login 
+              LIMIT 1';
+
+    $stmt = $pdo->prepare($query);
+    // execute - подставить вместо email и login значения в $data
+    $stmt->execute([
+        'email' => $data['email'],
+        'login' => $data['email']
+    ]);
+    // fetchColumn - вернет значение из первой строки таблицы
+    // false - значит пользователь не найден
+    // если пользователь найден, вернёт true
+    // Если fetchColumn вернул true, значит не равно false. Значит if работает
+    if ($stmt->fetchColumn() !== false) {
+        $errors[] = 'Пользователь с таким email уже зарегистрирован';
+    }
 }
 
 $old = $data;
