@@ -16,7 +16,7 @@ if (isset($_SESSION['user_id'])) {
         $redirect = 'index.php';
     }
 
-    header('Location:' . $redirect);
+    header('Location: ' . $redirect);
     exit;
 
 }
